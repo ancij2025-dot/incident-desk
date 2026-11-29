@@ -8,7 +8,7 @@ Create an isolated hosted PostgreSQL database (for example Neon Free) and obtain
 
 ## 1. Configure a private deployment environment
 
-Import the personal repository into Vercel, select its root containing manage.py, and use the detected Django framework. The project declares config.wsgi:application in pyproject.toml. Native Django support collects STATIC_ROOT automatically and serves static assets; no legacy /api rewrite or Docker deployment is required.
+Import the personal repository into Vercel, select its root containing manage.py, and use the detected Django framework. The project declares `config.wsgi:application` and its runtime dependencies in `pyproject.toml`, so Vercel installs Django before inspecting the application settings. `requirements.txt` remains the pinned environment snapshot. Native Django support collects `STATIC_ROOT` automatically and serves static assets; no legacy `/api` rewrite or Docker deployment is required.
 
 Set environment variables explicitly:
 
