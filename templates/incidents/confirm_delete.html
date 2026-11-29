@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}Confirmer la suppression · Incident Desk{% endblock %}
+{% block content %}<div class="card confirm-card"><p class="eyebrow">ACTION ADMINISTRATEUR</p><h1>Supprimer {{ object.reference }} ?</h1><p>Cette action supprimera le signalement « {{ object.title }} ». Elle ne peut pas être annulée.</p><form method="post">{% csrf_token %}<button class="button-danger" type="submit">Confirmer la suppression</button><a class="button-quiet" href="{% url 'incidents:detail' object.pk %}">Annuler</a></form></div>{% endblock %}

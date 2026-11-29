@@ -1,0 +1,67 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}{{ cv.name }} · Portfolio{% endblock %}
+{% block content %}
+<section class="cv-hero" id="accueil">
+  <div class="cv-intro">
+    <p class="eyebrow">PORTFOLIO · ÉTUDIANT EN INFORMATIQUE</p>
+    <h1>{{ cv.name }}</h1>
+    <p class="cv-title">{{ cv.title }}</p>
+    <p class="cv-profile">{{ cv.profile }}</p>
+    <div class="cv-actions">
+      <a class="button-primary" href="{% static 'cv-angbatta.pdf' %}" download>Télécharger mon CV (PDF) <span aria-hidden="true">↓</span></a>
+      <a class="button-quiet" href="mailto:{{ cv.email }}">Me contacter</a>
+      <button class="button-quiet theme-toggle" type="button" aria-label="Activer le thème sombre">Thème sombre</button>
+    </div>
+    <div class="cv-contact"><span>{{ cv.city }}</span><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></div>
+  </div>
+  <aside class="cv-highlight" aria-label="Résumé du parcours">
+    <span class="highlight-kicker">EN QUELQUES CHIFFRES</span>
+    <div class="highlight-number"><strong data-count="5">0</strong><span>certifications ICDL</span></div>
+    <div class="highlight-number"><strong data-count="2">0</strong><span>projets académiques</span></div>
+    <div class="highlight-number"><strong data-count="1">0</strong><span>expérience en stage</span></div>
+    <a href="#parcours" class="highlight-link">Découvrir mon parcours <span aria-hidden="true">↘</span></a>
+  </aside>
+</section>
+
+<nav class="cv-sections" aria-label="Sections du portfolio">
+  <a href="#profil">Profil</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a>
+  <a href="#projets">Projets</a><a href="#certifications">Certifications</a>
+</nav>
+
+<section class="cv-section" id="profil">
+  <div class="section-title"><p class="eyebrow">01 · PROFIL</p><h2>Curieux des technologies,<br>engagé dans l’apprentissage.</h2></div>
+  <p class="section-copy">{{ cv.profile }} Je développe mes compétences à travers des projets web, la modélisation et la maintenance informatique.</p>
+</section>
+
+<section class="cv-section" id="competences">
+  <div class="section-title"><p class="eyebrow">02 · SAVOIR-FAIRE</p><h2>Compétences</h2></div>
+  <div class="skill-filter" role="group" aria-label="Filtrer les compétences">
+    <button type="button" class="filter-chip is-selected" data-filter="all" aria-pressed="true">Tout voir</button>
+    {% for category, items in cv.skills.items %}<button type="button" class="filter-chip" data-filter="{{ category|slugify }}" aria-pressed="false">{{ category }}</button>{% endfor %}
+  </div>
+  <div class="skill-grid">
+    {% for category, items in cv.skills.items %}<article class="skill-card" data-category="{{ category|slugify }}"><h3>{{ category }}</h3><ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul></article>{% endfor %}
+  </div>
+</section>
+
+<section class="cv-section" id="parcours">
+  <div class="section-title"><p class="eyebrow">03 · FORMATION & EXPÉRIENCE</p><h2>Mon parcours</h2></div>
+  <div class="timeline">
+    {% for title, place, period in cv.education %}<details class="timeline-item"><summary><span class="timeline-period">{{ period }}</span><span class="timeline-title">{{ title }}</span><span class="timeline-place">{{ place }}</span></summary><p>Formation suivie en Côte d’Ivoire dans le domaine des systèmes informatiques et du logiciel.</p></details>{% endfor %}
+    <details class="timeline-item"><summary><span class="timeline-period">{{ cv.experience.period }}</span><span class="timeline-title">{{ cv.experience.role }}</span><span class="timeline-place">{{ cv.experience.employer }}</span></summary><ul>{% for task in cv.experience.tasks %}<li>{{ task }}</li>{% endfor %}</ul></details>
+  </div>
+</section>
+
+<section class="cv-section" id="projets">
+  <div class="section-title"><p class="eyebrow">04 · RÉALISATIONS</p><h2>Projets académiques</h2></div>
+  <div class="project-grid">{% for name, stack, period, description in cv.projects %}<details class="project-card"><summary><span class="project-period">{{ period }}</span><h3>{{ name }}</h3><span class="project-stack">{{ stack }}</span><span class="project-more">Voir le projet +</span></summary><p>{{ description }}</p></details>{% endfor %}</div>
+</section>
+
+<section class="cv-section" id="certifications">
+  <div class="section-title"><p class="eyebrow">05 · CERTIFICATIONS</p><h2>Certifications ICDL</h2></div>
+  <ol class="cert-list">{% for name, date in cv.certifications %}<li><span>{{ name }}</span><time>{{ date }}</time></li>{% endfor %}</ol>
+  <div class="cv-extras"><div><h3>Langues</h3>{% for language, level in cv.languages %}<p>{{ language }} · {{ level }}</p>{% endfor %}</div><div><h3>Qualités</h3><p>{{ cv.qualities|join:" · " }}</p></div><div><h3>Engagements</h3>{% for activity in cv.activities %}<p>{{ activity }}</p>{% endfor %}</div></div>
+</section>
+<section class="cv-contact-banner"><div><p class="eyebrow">UN ÉCHANGE ?</p><h2>Parlons de vos projets.</h2></div><a class="button-primary" href="mailto:{{ cv.email }}">Écrire un e-mail <span aria-hidden="true">↗</span></a></section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/cv.js' %}" defer></script>{% endblock %}

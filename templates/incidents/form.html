@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Signaler un incident · Incident Desk{% endblock %}
+{% block content %}<a class="back-link" href="{% url 'incidents:list' %}">← Retour aux incidents</a><div class="section-heading"><div><p class="eyebrow">NOUVEAU SIGNALEMENT</p><h1>Déclarer un incident<span class="heading-dot">.</span></h1><p class="muted">Décrivez clairement les faits observés.</p></div></div>
+<div class="form-layout"><section class="card form-card"><form method="post">{% csrf_token %}
+{% if form.errors %}<div class="form-alert" role="alert">Veuillez vérifier les champs signalés.</div>{% endif %}{{ form.non_field_errors }}
+{% for field in form %}<div class="field-group"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}<p class="help-text">{{ field.help_text }}</p>{% if field.errors %}<div class="field-errors" role="alert">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+<div class="form-actions"><button class="button-primary" type="submit">Enregistrer <span aria-hidden="true">→</span></button><a class="button-quiet" href="{% url 'incidents:list' %}">Annuler</a></div></form></section>
+<aside class="guidance"><span class="guide-line"></span><h2>Un bon signalement</h2><p>Précisez ce que vous avez observé, quand cela s’est produit et ce que vous attendiez.</p><p>N’inscrivez aucun mot de passe, jeton d’accès ni donnée personnelle.</p><p class="small muted">Votre compte est attribué comme propriétaire par le serveur.</p></aside></div>{% endblock %}

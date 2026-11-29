@@ -1,0 +1,30 @@
+name: OWASP ZAP baseline (authorized URL only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Require configured production URL
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "Configure APP_URL to your own authorized deployment before scanning."
+            exit 1
+          fi
+          case "$APP_URL" in
+            https://*) ;;
+            *) echo "APP_URL must use HTTPS."; exit 1 ;;
+          esac
+      - name: Passive baseline scan of the owner's application
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: ${{ secrets.APP_URL }}
+          allow_issue_writing: false

@@ -1,0 +1,13 @@
+from django.contrib import admin
+from incidents.views import SecureLoginView
+from django.contrib.auth import views as auth_views
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("accounts/login/", SecureLoginView.as_view(), name="login"),
+    path("accounts/logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("", include("incidents.urls")),
+]
+admin.site.site_header = "Incident Desk administration"
+admin.site.site_title = "Incident Desk"

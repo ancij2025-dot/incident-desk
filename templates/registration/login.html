@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Connexion · Incident Desk{% endblock %}
+{% block content %}<div class="login-layout"><section class="login-intro"><p class="eyebrow">ESPACE PRIVÉ · ACCÈS CONTRÔLÉ</p>
+<h1>Signaler.<br>Protéger.<br>Améliorer.</h1><p class="lead">Un espace dédié au signalement et au suivi d’incidents, avec des accès vérifiés côté serveur.</p>
+<div class="intro-note"><span class="note-number">01 /</span><p>Ce projet académique utilise des données de démonstration. Ne saisissez aucune information réelle ou sensible.</p></div></section>
+<section class="card login-card"><p class="eyebrow">VOTRE ESPACE</p><h2>Connexion</h2><p class="muted">Utilisez le compte attribué par l’administration.</p>
+{% if rate_limited %}<div class="form-alert" role="alert">Trop de tentatives. Réessayez dans 15 minutes.</div>{% elif form.errors %}<div class="form-alert" role="alert">Identifiants invalides. Vérifiez votre nom d’utilisateur et votre mot de passe.</div>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<label for="id_username">Nom d’utilisateur</label><input type="text" name="username" id="id_username" autocomplete="username" maxlength="150" autofocus required value="{{ form.username.value|default:'' }}">
+<label for="id_password">Mot de passe</label><input type="password" name="password" id="id_password" autocomplete="current-password" required>
+<button class="button-primary full-width" type="submit">Se connecter <span aria-hidden="true">→</span></button></form>
+<p class="small muted login-footnote">Pas de compte ? Contactez l’administrateur du cours. L’inscription publique est désactivée.</p></section></div>{% endblock %}
